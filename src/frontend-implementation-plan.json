@@ -1,0 +1,163 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Numerology reading UI (name + birthdate) with interpretations, breakdowns, and branding assets",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement the numerology reading flow UI to collect full name + birthdate, validate inputs, and generate/regenerate a report.",
+      "acceptanceCriteria": [
+        "UI includes inputs for Full Name and Date of Birth and a primary action to generate a reading.",
+        "Submitting valid inputs renders a numerology report view.",
+        "Invalid/missing inputs show clear inline validation messages in English and do not crash the app.",
+        "The reading can be regenerated when inputs change."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main numerology reading screen (single-page flow) that wires together the form + report, handles app-level state, and triggers reading generation/regeneration."
+        },
+        {
+          "path": "frontend/src/components/NumerologyForm.tsx",
+          "operation": "create",
+          "description": "Add a controlled form component for Full Name and Date of Birth with inline English validation messages and a primary “Generate Reading” action. If shadcn-ui components are available, compose them (do not edit immutable ui paths). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/NumerologyReport.tsx",
+          "operation": "create",
+          "description": "Create a report view component that renders computed sections (Life Path, Expression/Destiny, Soul Urge, Personality) and updates when inputs change (via props/state wiring from App). If shadcn-ui components are available, compose them (do not edit immutable ui paths). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/numerology.ts",
+          "operation": "create",
+          "description": "Implement frontend numerology computation helpers to produce the values needed for the report from the user’s inputs, returning both final numbers and structured intermediate steps suitable for rendering breakdowns."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Provide English interpretations for each numerology number and display them alongside computed results with safe fallbacks.",
+      "acceptanceCriteria": [
+        "Each result section (Life Path, Expression/Destiny, Soul Urge, Personality) shows the computed number and an interpretation paragraph in English.",
+        "Interpretations exist for 1–9, 11, 22, and 33; if a value outside these appears, the UI shows a safe fallback message rather than blank content.",
+        "Interpretation text renders consistently across desktop and mobile sizes (no overflow/overlap)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/interpretations.ts",
+          "operation": "create",
+          "description": "Add a simple interpretation registry (1–9, 11/22/33) plus a safe fallback message helper for unsupported values (English only)."
+        },
+        {
+          "path": "frontend/src/components/NumerologyReport.tsx",
+          "operation": "modify",
+          "description": "Render interpretation text for each section by mapping the computed number through the interpretation registry, including a safe fallback if an unexpected value appears. If shadcn-ui typography components are available, compose them. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Show an expandable “How it’s calculated” breakdown per numerology value, including intermediate sums and master-number handling.",
+      "acceptanceCriteria": [
+        "Each numerology section includes an expandable/collapsible “How it’s calculated” area.",
+        "Breakdown includes the intermediate sums and reduction steps that lead to the final number.",
+        "Breakdown correctly reflects master-number handling (i.e., shows when reduction stops at 11/22/33)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ExpandableSection.tsx",
+          "operation": "create",
+          "description": "Create a reusable expandable/collapsible UI wrapper for “How it’s calculated” content (e.g., using a semantic details/summary pattern or composed shadcn-ui Accordion if present). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/numerology.ts",
+          "operation": "modify",
+          "description": "Ensure numerology helpers return breakdown data that includes intermediate sums and reduction steps, explicitly indicating when/why reduction stops at master numbers 11/22/33."
+        },
+        {
+          "path": "frontend/src/components/NumerologyReport.tsx",
+          "operation": "modify",
+          "description": "Add an expandable “How it’s calculated” area to each numerology section and render the structured breakdown steps in a readable, responsive layout. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply a clean, coherent, responsive visual theme across the numerology app (avoid blue/purple dominance).",
+      "acceptanceCriteria": [
+        "App has a distinct style (not default browser styling) with consistent typography, spacing, and component treatments.",
+        "Theme avoids a blue/purple-dominant palette unless explicitly requested later.",
+        "Design looks good on mobile and desktop (responsive layout)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global theme styles (typography, spacing, background, and component base treatments) using Tailwind and CSS variables where appropriate; choose a neutral/earthy palette (avoid blue/purple dominance)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply the theme consistently in layout structure (responsive container, headings, spacing) and incorporate the generated background pattern without harming readability."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens if needed to support the chosen non-blue/purple palette and consistent typography/spacing primitives used by the app UI."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add an English disclaimer that numerology readings are for entertainment/personal insight and not professional advice.",
+      "acceptanceCriteria": [
+        "A disclaimer is visible on the results view (or accessible via an “About/Disclaimer” section) in English.",
+        "Disclaimer text is readable and not visually hidden behind other UI elements."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Disclaimer.tsx",
+          "operation": "create",
+          "description": "Create a small disclaimer component with clear English text and styling consistent with the theme. If shadcn-ui Alert/Card components are available, compose them. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/NumerologyReport.tsx",
+          "operation": "modify",
+          "description": "Render the disclaimer within the results area (or a clearly visible section adjacent to results) ensuring it remains readable across mobile/desktop. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add and render generated static branding images from the frontend public assets (no backend calls).",
+      "acceptanceCriteria": [
+        "Generated images are placed under frontend/public/assets/generated and referenced by the UI.",
+        "Images load correctly in the app without requiring backend calls.",
+        "Images are used in a way that does not reduce readability of the main content."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/numerology-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated asset file: frontend/public/assets/generated/numerology-bg.dim_1920x1080.png so it can be referenced as a static frontend file."
+        },
+        {
+          "path": "frontend/public/assets/generated/numerology-icon.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated asset file: frontend/public/assets/generated/numerology-icon.dim_512x512.png so it can be referenced as a static frontend file."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Wire the generated icon asset frontend/public/assets/generated/numerology-icon.dim_512x512.png into the document metadata (app icon) to support branding."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/numerology-bg.dim_1920x1080.png in the UI layout as a subtle background treatment while preserving content readability (contrast, overlays, spacing)."
+        }
+      ]
+    }
+  ]
+}

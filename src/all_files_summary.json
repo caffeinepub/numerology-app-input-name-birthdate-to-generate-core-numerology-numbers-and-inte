@@ -1,0 +1,21 @@
+{
+  "backend/main.mo": "Motoko backend actor storing numerology readings, computing name sums, birth path numbers, and interpreting numerology values with helper text and digit‑sum utilities.",
+  "feature_evidence.json": "Feature evidence report mapping implemented features to relevant frontend files, components, and test IDs.",
+  "frontend-file-summaries.txt": "Text file listing short descriptions of all frontend files and their roles in the numerology app.",
+  "frontend/index.css": "Global Tailwind CSS theme defining custom OKLCH‑based color tokens and styles for light and dark modes.",
+  "frontend/index.html": "HTML entry point containing metadata, favicon, and root element for mounting the React app.",
+  "frontend/src/App.tsx": "Main React component managing layout, background, form input, and numerology report rendering.",
+  "frontend/src/components/Disclaimer.tsx": "UI alert component displaying the app’s numerology disclaimer message.",
+  "frontend/src/components/ExpandableSection.tsx": "Collapsible UI section component for showing and hiding calculation breakdowns.",
+  "frontend/src/components/NumerologyForm.tsx": "Form component validating user inputs and generating numerology results via frontend calculations.",
+  "frontend/src/components/NumerologyReport.tsx": "Renders a numerology report with cards for each number, showing interpretations and calculation breakdowns.",
+  "frontend/src/hooks/useActor.ts": "Creates and manages a backend actor based on the user's Internet Identity, refetching queries when the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity auth context with login, logout, and identity loading using Dfinity AuthClient.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder React Query hook demonstrating how backend queries would use the actor.",
+  "frontend/src/index.css": "Defines Tailwind base styles and a warm color theme with light and dark mode variables.",
+  "frontend/src/lib/interpretations.ts": "Stores predefined numerology interpretations and provides a lookup function with a fallback message.",
+  "frontend/src/lib/numerology.ts": "Implements numerology calculations for life path and name-based numbers with detailed breakdowns.",
+  "frontend/src/main.tsx": "Bootstraps the React app with QueryClientProvider and InternetIdentityProvider.",
+  "frontend/tailwind.config.js": "Configures Tailwind with custom colors, fonts, container settings, animations, and plugins for typography, container queries, and animations.",
+  "project_state.json": "Tracks project metadata, features, requirements, and image needs for a numerology app."
+}

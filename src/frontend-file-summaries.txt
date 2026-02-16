@@ -1,0 +1,13 @@
+{
+  "frontend/src/App.tsx": "Main application component that manages the numerology reading flow with form input and results display, includes header with branding, background image integration, and footer with attribution.",
+  "frontend/src/components/NumerologyForm.tsx": "Form component for collecting user's full name and birth date with validation, error handling, and submission to generate numerology readings.",
+  "frontend/src/components/NumerologyReport.tsx": "Displays the complete numerology report with four core numbers (Life Path, Expression, Soul Urge, Personality), their interpretations, and expandable calculation breakdowns.",
+  "frontend/src/components/ExpandableSection.tsx": "Reusable collapsible section component with toggle button for showing/hiding calculation breakdowns.",
+  "frontend/src/components/Disclaimer.tsx": "Alert component displaying the entertainment/personal insight disclaimer for numerology readings.",
+  "frontend/src/lib/numerology.ts": "Core numerology calculation engine implementing Pythagorean numerology rules for Life Path, Expression, Soul Urge, and Personality numbers with detailed breakdown generation and master number support (11, 22, 33).",
+  "frontend/src/lib/interpretations.ts": "Interpretation registry providing detailed English descriptions for numbers 1-9 and master numbers 11, 22, 33, with fallback for unexpected values.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file for React Query hooks; numerology calculations are performed entirely on the frontend so no backend queries are currently needed.",
+  "frontend/src/index.css": "Global styles with warm, earthy OKLCH color system (terracotta, sand, amber tones) for both light and dark modes, avoiding blue/purple palette.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with custom font stack, color tokens, border radius, shadows, and animations.",
+  "frontend/index.html": "HTML entry point with updated title, meta description, and favicon reference to the generated numerology icon."
+}

@@ -1,0 +1,161 @@
+{
+  "kind": "build_request",
+  "title": "Numerology app: input name & birthdate to generate core numerology numbers and interpretations",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a numerology reading flow where a user can enter their full name and date of birth and generate a numerology report.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a numerology app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI includes inputs for Full Name and Date of Birth and a primary action to generate a reading.",
+        "Submitting valid inputs renders a numerology report view.",
+        "Invalid/missing inputs show clear inline validation messages in English and do not crash the app.",
+        "The reading can be regenerated when inputs change."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement numerology calculations using standard Pythagorean numerology rules to compute at minimum: Life Path Number (from birthdate), Expression/Destiny Number (from full name), Soul Urge/Heart’s Desire Number (from vowels in name), and Personality Number (from consonants in name), including support for master numbers 11, 22, and 33.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a numerology app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a single public method that accepts { fullName: Text; birthDate: Text (YYYY-MM-DD) } (or equivalent) and returns computed numbers for Life Path, Expression/Destiny, Soul Urge, and Personality.",
+        "Reduction logic preserves master numbers 11/22/33 when they occur during reduction (e.g., 29 -> 11, not 2).",
+        "Letter-to-number mapping follows Pythagorean mapping (A/J/S=1 ... I/R=9) and is case-insensitive.",
+        "Whitespace and common punctuation in names are ignored for calculation purposes."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Provide short, user-friendly interpretations in English for each supported numerology number (1–9 and 11/22/33) and display them alongside the computed results.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a numerology app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each result section (Life Path, Expression/Destiny, Soul Urge, Personality) shows the computed number and an interpretation paragraph in English.",
+        "Interpretations exist for 1–9, 11, 22, and 33; if a value outside these appears, the UI shows a safe fallback message rather than blank content.",
+        "Interpretation text renders consistently across desktop and mobile sizes (no overflow/overlap)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Show a transparent calculation breakdown for each computed value (e.g., for birthdate: component sums and reductions; for name-based values: letter values grouped and summed), so users can understand how results were derived.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a numerology app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each numerology section includes an expandable/collapsible “How it’s calculated” area.",
+        "Breakdown includes the intermediate sums and reduction steps that lead to the final number.",
+        "Breakdown correctly reflects master-number handling (i.e., shows when reduction stops at 11/22/33)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a clean, coherent visual theme for the numerology app and apply it consistently across pages/components (colors, typography, spacing, and layout).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a numerology app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App has a distinct style (not default browser styling) with consistent typography, spacing, and component treatments.",
+        "Theme avoids a blue/purple-dominant palette unless explicitly requested later.",
+        "Design looks good on mobile and desktop (responsive layout)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a simple informational/disclaimer section stating that numerology readings are for personal insight/entertainment and not professional advice.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a numerology app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A disclaimer is visible on the results view (or accessible via an “About/Disclaimer” section) in English.",
+        "Disclaimer text is readable and not visually hidden behind other UI elements."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add generated static image assets to support the app’s branding and atmosphere, and render them from the frontend as static files (not via the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create a numerology app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are placed under frontend/public/assets/generated and referenced by the UI.",
+        "Images load correctly in the app without requiring backend calls.",
+        "Images are used in a way that does not reduce readability of the main content."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for all user-facing text.",
+    "Backend must remain a single Motoko actor with all logic in the main actor file; only add migration logic if persistent state is introduced later.",
+    "Do not edit files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT; compose them instead."
+  ],
+  "nonGoals": [
+    "Do not add third-party authentication providers (only Internet Identity is supported if authentication is added later).",
+    "Do not add real-time chat, WebSockets, push notifications, or email/SMS integrations.",
+    "Do not integrate external databases or non-Motoko backend services."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Mystical numerology-themed background pattern with subtle geometry (numerology-bg.dim_1920x1080.png)",
+      "Minimal line-art app icon featuring numerology motif (numerology-icon.dim_512x512.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

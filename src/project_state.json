@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Numerology app project initiated.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Mystical numerology-themed background pattern with subtle geometry (numerology-bg.dim_1920x1080.png)\n- Minimal line-art app icon featuring numerology motif (numerology-icon.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-numerology-reading-flow-where-a-user-can-enter-their-full-name-and-date-of-birth-and-generate-a-numerology-report",
+      "title": "Create a numerology reading flow where a user can enter their full name and date of birth and generate a numerology report.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-short-user-friendly-interpretations-in-english-for-each-supported-numerology-number-1-9-and-11-22-33-and-display-them-alongside-the-computed-results",
+      "title": "Provide short, user-friendly interpretations in English for each supported numerology number (1–9 and 11/22/33) and display them alongside the computed results.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-show-a-transparent-calculation-breakdown-for-each-computed-value-e-g-for-birthdate-component-sums-and-reductions-for-name-based-values-letter-values-grouped-and-summed-so-users-can-understand-how-results-were-derived",
+      "title": "Show a transparent calculation breakdown for each computed value (e.g., for birthdate: component sums and reductions; for name-based values: letter values grouped and summed), so users can understand how results were derived.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-clean-coherent-visual-theme-for-the-numerology-app-and-apply-it-consistently-across-pages-components-colors-typography-spacing-and-layout",
+      "title": "Add a clean, coherent visual theme for the numerology app and apply it consistently across pages/components (colors, typography, spacing, and layout).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-informational-disclaimer-section-stating-that-numerology-readings-are-for-personal-insight-entertainment-and-not-professional-advice",
+      "title": "Add a simple informational/disclaimer section stating that numerology readings are for personal insight/entertainment and not professional advice.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-to-support-the-app-s-branding-and-atmosphere-and-render-them-from-the-frontend-as-static-files-not-via-the-backend",
+      "title": "Add generated static image assets to support the app’s branding and atmosphere, and render them from the frontend as static files (not via the backend).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build a numerology app",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement numerology calculations using standard Pythagorean numerology rules to compute at minimum: Life Path Number (from birthdate), Expression/Destiny Number (from full name), Soul Urge/Heart’s Desire Number (from vowels in name), and Personality Number (from consonants in name), including support for master numbers 11, 22, and 33.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Numerology app: input name & birthdate to generate core numerology numbers and interpretations",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

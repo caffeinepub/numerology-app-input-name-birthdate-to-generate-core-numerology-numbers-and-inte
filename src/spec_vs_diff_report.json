@@ -1,0 +1,76 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-16T04:56:35.443Z",
+  "summary": "Frontend implements the numerology flow (inputs, results, interpretations, expandable breakdowns, disclaimer, theme, and image usage in UI). However, key backend requirements are not met (backend does not expose the required single numerology-calculation method and appears unused by the flow), and the required generated image asset files themselves are not present in the diff summary (only referenced). Additional unrequested authentication/actor/react-query scaffolding and backend \"readings\" storage APIs were added.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Backend exposes a single public method that accepts { fullName: Text; birthDate: Text (YYYY-MM-DD) } (or equivalent) and returns computed numbers for Life Path, Expression/Destiny, Soul Urge, and Personality (with master-number handling and name normalization).",
+      "reason": "The backend file shows methods like addReading/getReading/getInterpretation and stores a Reading with only birthPath; it does not show a single public method taking fullName+birthDate and returning all four computed results. The frontend explicitly states calculations are performed entirely on the frontend and does not call the backend for numerology results.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/components/NumerologyForm.tsx",
+        "frontend/src/lib/numerology.ts"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Add generated static image assets under frontend/public/assets/generated (numerology-bg.dim_1920x1080.png and numerology-icon.dim_512x512.png) and reference them from the UI.",
+      "reason": "The UI references /assets/generated/numerology-bg.dim_1920x1080.png and /assets/generated/numerology-icon.dim_512x512.png, but the diff summary does not show the actual image files being added under frontend/public/assets/generated.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/index.html"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication provider and identity-aware actor creation/react-query scaffolding.",
+      "reason": "BuildRequest does not request adding authentication now; it only states a non-goal about third-party auth providers if authentication is added later. The diff adds Internet Identity provider/hook and actor/react-query plumbing.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Backend persistent-like \"readings\" storage API (addReading/getReading/getAllReadings) with a custom Name type and map, plus a backend interpretation endpoint.",
+      "reason": "BuildRequest asks the backend to compute and return numerology values from name+birthdate via a single method; it does not request storing readings, querying them later, or providing interpretations via the backend.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Footer attribution link to caffeine.ai in the app UI.",
+      "reason": "Not requested in the BuildRequest requirements or acceptance criteria.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Disclaimer.tsx",
+    "frontend/src/components/ExpandableSection.tsx",
+    "frontend/src/components/NumerologyForm.tsx",
+    "frontend/src/components/NumerologyReport.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/interpretations.ts",
+    "frontend/src/lib/numerology.ts",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
